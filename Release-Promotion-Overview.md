@@ -2,7 +2,7 @@
 
 # Requirements
 
-* All steps followed in the [ReleaseDuty Day 1 Checklist](https://github.com/srfraser/releasewarrior-2.0/wiki/ReleaseDuty-Day-1-Checklist-and-FAQ)
+* All steps followed in the [[ReleaseDuty Day 1 Checklist|ReleaseDuty Day 1 Checklist and FAQ]]
 * Ability to run the `release` command and find the task group inspector URLs for releases in flight.
 
 # Actions for Desktop related releases
