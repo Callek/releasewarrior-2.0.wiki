@@ -50,6 +50,7 @@ The release-signoff mailing list will receive a message alerting us to a new bui
     cd ../releasewarrior-data # Assuming both are cloned into the same parent
     git push
     ```
+1. No email reply is necessary when creating a new build.
 
 ## Example of success
 
