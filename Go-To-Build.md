@@ -4,7 +4,7 @@
 When a new release goes to build, we need to track its progress in releasewarrior to ensure the right things happen at the right time. Following these instructions adds a release to releasewarrior.
 
 ## Prerequisites
-- releasewarrior-2.0 installed and working, with write access to that repository.
+- [releasewarrior-2.0](https://github.com/mozilla-releng/releasewarrior-2.0#installing) installed and working, with write access to that repository.
 
 
 ## When to perform these steps
