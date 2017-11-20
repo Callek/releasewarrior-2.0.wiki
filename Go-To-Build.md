@@ -70,7 +70,7 @@ INFO: ensuring releasewarrior repo is up to date and in sync with origin
 Cause:
 You have not tracked this release. Track it with `release track ${product} ${version}` before creating a new build for it.
 
-Sympton:
+Symptom:
 ```
 $ release track devedition 58.0b5 
 CRITICAL: data file already exists in one of the following paths: /Users/sfraser/github/mozilla-releng/releasewarrior-data/upcoming/devedition/devedition-devedition-58.0b5.json, /Users/sfraser/github/mozilla-releng/releasewarrior-data/inflight/devedition/devedition-devedition-58.0b5.json
