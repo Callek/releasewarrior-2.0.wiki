@@ -125,3 +125,5 @@ INFO: writing to wiki file: /Users/sfraser/github/mozilla-releng/releasewarrior-
 INFO: writing to corsica file: /Users/sfraser/github/mozilla-releng/releasewarrior-data/index.html
 INFO: committing changes with message: fennec 58.0b5 - updated inflight tasks. Resolved ('3',)
 ```
+
+Remember to run `git push` in the `releasewarrior-data` repository, if needed.
