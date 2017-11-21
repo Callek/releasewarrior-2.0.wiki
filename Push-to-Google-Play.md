@@ -103,3 +103,25 @@ taskcluster group list "${TASKGROUPID}" --all
 taskcluster task complete <TASKID>
 ```
 1. The rest of the publish graph should now run, and eventually complete. One of the tasks is a notification, so no email is required to be manually sent.
+
+## Update Releasewarrior
+
+1. Run `release status` to find the incomplete human tasks.
+```sh
+INFO: RELEASE IN FLIGHT: fennec 58.0b5 build2 2017-11-20
+INFO: Graph 1: https://tools.taskcluster.net/task-group-inspector/#/NnPn1IvtQqq9ur84LyqhWg
+INFO: 	Incomplete human tasks:
+INFO: 		* ID 3 (alias: pushapk) - run pushapk
+INFO: 		* ID 4 (alias: publish) - published release tasks
+INFO: 	Unresolved issues:
+```
+2. Resolve the tasks you have performed, using the ID
+```sh
+$ release task fennec 58.0b5 --resolve 3
+INFO: ensuring releasewarrior repo is up to date and in sync with origin
+INFO: generating wiki from template and config
+INFO: writing to data file: /Users/sfraser/github/mozilla-releng/releasewarrior-data/inflight/fennec/fennec-beta-58.0b5.json
+INFO: writing to wiki file: /Users/sfraser/github/mozilla-releng/releasewarrior-data/inflight/fennec/fennec-beta-58.0b5.md
+INFO: writing to corsica file: /Users/sfraser/github/mozilla-releng/releasewarrior-data/index.html
+INFO: committing changes with message: fennec 58.0b5 - updated inflight tasks. Resolved ('3',)
+```
