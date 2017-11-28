@@ -87,7 +87,7 @@ Release tasks are usually run through [Taskcluster](https://docs.taskcluster.net
 - Download an appropriate binary from <https://github.com/taskcluster/taskcluster-cli#installation>
 - Copy the binary somewhere useful, such as somewhere in your [`$PATH`](http://www.linfo.org/path_env_var.html)
 - Make it executable, if using Mac or Linux: `chmod a+x /path/to/taskcluster`
-- `taskcluster signin` - this will open a browser window and allow you to get an oauth token valid for three days
+- `taskcluster signin` - this will open a browser window and allow you to get temporary client credentials. By default this is valid for 24 hours. **The command will display two `export` commands you must copy/paste into your shell**
 - Familiarise yourself with the subcommands, starting with `taskcluster help`
 
 ## After ReleaseDuty
