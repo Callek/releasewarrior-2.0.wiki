@@ -14,12 +14,7 @@
 3. Publish the release
 4. Post-release steps
 
-Instructions vary slightly depending on the type of release. More information is on the individual pages:
-* [[Firefox Release Instructions|Release Promotion for Firefox Releases]]
-* [[Firefox Release Candidate Instructions|Release Promotion for Firefox Release Candidates]]
-* [[Firefox Beta Instructions|Release Promotion for Firefox Beta]]
-* [[Firefox ESR Instructions|Release Promotion for Firefox ESR]]
-
+Instructions vary slightly depending on the type of release, so please be careful when following the instructions in [[Release Promotion Tasks]]
 
 ## Notes and Background
 
