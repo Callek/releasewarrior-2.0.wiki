@@ -9,7 +9,7 @@
 
 ## Summary
 
-1. Push artifacts to releases directory and mirrors
+1. Push artifacts to releases directory (also known as mirrors / CDN)
 2. Obtain sign-offs for changes
 3. Publish the release
 4. Post-release steps
