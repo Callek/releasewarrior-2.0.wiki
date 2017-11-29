@@ -9,11 +9,10 @@
 
 ## Summary
 
-1. Email release-signoff when a release is available on test channels
-2. Push artifacts to releases directory and mirrors
-3. Obtain sign-offs for changes
-4. Publish the release
-5. Post-release steps
+1. Push artifacts to releases directory and mirrors
+2. Obtain sign-offs for changes
+3. Publish the release
+4. Post-release steps
 
 Instructions vary slightly depending on the type of release. More information is on the individual pages:
 * [[Firefox Release Instructions|Release Promotion for Firefox Releases]]
