@@ -49,7 +49,9 @@ Launch a new promotion graph using [ship-it dev](https://ship-it-dev.allizom.org
 1. the taskId is on the lower left. Clicking on it will bring you to the log
 1. pasting the taskid into the url `https://tools.taskcluster.net/groups/TASKID` will bring you to the promotion graph
 
-## Trigger relpro: publish
+## Trigger relpro: push and ship
+
+The `ACTION_FLAVOR` should be one of [these relpro flavors](https://hg.mozilla.org/build/tools/file/25a9fb689a38/buildfarm/release/trigger_action.py#l15)
 
 ```bash
 ssh buildbot-master83.bb.releng.scl3.mozilla.com
@@ -58,8 +60,7 @@ cd /builds/releaserunner3/
 source bin/activate
 # set the action task id to the taskId of the promotion relpro action
 ACTION_TASK_ID=M1QFL1R7RWCTReFLsRWmGw
-# This should be `publish_fennec` or `maple_desktop_promotion`
-ACTION_FLAVOR=publish_fennec
+ACTION_FLAVOR=ship_fennec
 python tools/buildfarm/release/trigger_action.py --action-task-id $ACTION_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
 ```
 
@@ -108,9 +109,13 @@ I like hg bookmarks for smaller projects, but for big ones like this one, I pref
 
 I haven't tried cinnabar; it's based off a different set of changesets and doesn't follow maple. However, it would allow for pushing to hg.
 
+### git rebase
+
 ## Hg
 
 Bookmarks are good for a single branch. I tend to clump all my unlanded patches into a single bookmark, `hg histedit` to edit the patches, and `hg rebase -b BOOKMARK -d maple` to rebase my bookmark against maple. Once the patches look good, I land and move over to git for my patch queue.
+
+### hg histedit + rebase
 
 ---
 
@@ -118,4 +123,3 @@ Bookmarks are good for a single branch. I tend to clump all my unlanded patches 
 
 Random thoughts:
 - Should we switch our [release promotion action properties](https://hg.mozilla.org/projects/maple/file/tip/taskcluster/taskgraph/actions/release_promotion.py#l67) to dashed-words instead of `underscore_words`?
-- Naming: promote/push/ship? prmote/publish/ship? I'm thinking `ACTION_PRODUCT`, so `promote_fennec` or `push_firefox` or `ship_devedition`
