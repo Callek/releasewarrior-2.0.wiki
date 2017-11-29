@@ -115,3 +115,5 @@ cd ../releasewarrior-data && git push
 
 Further details and examples can be found on the [[Balrog page|Balrog and Scheduled Changes]]
 
+If this is a Release (not a beta, devedition or RC), then schedule an update in Balrog to change the background rate of the rule to 0% the next day.
+* Go to Balrog and "Schedule an Update" for the "Firefox: release" rule that changes "backgroundRate" to 0 at 9am Pacific the following day. All other fields should remain the same.
