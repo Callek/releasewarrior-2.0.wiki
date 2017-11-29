@@ -21,6 +21,8 @@ This subject is free-text and may not always be the same format, but will have t
 
 Note: If they do not explicitly ask for `release-cdntest` it is okay to assume it is included. Please mention its inclusion in the reply, and ask for explicit channel names next time.
 
+* The build should all be green - watch for failures in the update verify tests, especially.
+
 ### How - Plan A
 
 * Check the `release` command for the link to the task graph. 
