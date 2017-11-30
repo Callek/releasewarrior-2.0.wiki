@@ -95,6 +95,30 @@ Caveats:
 We have a [`params_pre_buildnum`](https://hg.mozilla.org/build/braindump/file/tip/taskcluster/taskgraph-diff/params-pre-buildnum) directory we can use if we're generating task graphs from a pre-[bug 1415391](https://bugzilla.mozilla.org/show_bug.cgi?id=1415391) revision.
 
 ---
+## debug release promotion action
+
+We can use `./mach taskgraph test-action-callback` to debug.
+
+I used
+
+```
+./mach taskgraph test-action-callback --task-group-id LR-xH1ViTTi2jrI-N1Mf2A --input /src/gecko/params/promote_fennec.yml -p /src/gecko/params/maple-promote-fennec.yml release_promotion_action > ../promote.json
+```
+
+`promote_fennec.yml`:
+
+(This is also the input I use in the action in treeherder)
+
+```yaml
+build_number: 1
+release_promotion_flavor: promote_fennec
+```
+
+For the parameters file, use the appropriate one from [braindump](https://hg.mozilla.org/build/braindump/file/tip/taskcluster/taskgraph-diff/params).
+
+I'm not 100% sure if it's important to use a promotion parameters file or an on-push one.
+
+---
 # hg / git - how Aki's muddling through
 
 I'm open to how we do this; I'm absolutely certain my method is not an ideal one.
