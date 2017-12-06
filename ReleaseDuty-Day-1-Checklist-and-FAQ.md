@@ -62,7 +62,7 @@ In order to do your job,  you need to be granted access to a bare minimum:
 
 - Access to the [VPN](https://mana.mozilla.org/wiki/display/SD/VPN)
 - A [Bugzilla](https://bugzilla.mozilla.org/) account
-- Write access to [releasewarrior](https://github.com/mozilla/releasewarrior/) repo
+- Write access to [releasewarrior-2.0](https://github.com/mozilla-releng/releasewarrior-2.0/) and [releasewarrior-data](https://github.com/mozilla-releng/releasewarrior-data/) repo
 - Read/write access to [Balrog](https://aus4-admin.mozilla.org/)
 - Read access to [Ship-it](https://ship-it.mozilla.org/)
 
