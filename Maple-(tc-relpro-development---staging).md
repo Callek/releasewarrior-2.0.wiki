@@ -54,14 +54,29 @@ Launch a new promotion graph using [ship-it dev](https://ship-it-dev.allizom.org
 The `ACTION_FLAVOR` should be one of [these relpro flavors](https://hg.mozilla.org/build/tools/file/25a9fb689a38/buildfarm/release/trigger_action.py#l15)
 
 ```bash
+# standard action after a promote. This will be a ship-without-a-push or a push.
 ssh buildbot-master83.bb.releng.scl3.mozilla.com
 sudo su - cltbld
 cd /builds/releaserunner3/
 source bin/activate
 # set the action task id to the taskId of the promotion relpro action
-ACTION_TASK_ID=M1QFL1R7RWCTReFLsRWmGw
+PROMOTE_TASK_ID=M1QFL1R7RWCTReFLsRWmGw
 ACTION_FLAVOR=ship_fennec
-python tools/buildfarm/release/trigger_action.py --action-task-id $ACTION_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
+python tools/buildfarm/release/trigger_action.py --action-task-id $PROMOTE_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
+```
+
+```bash
+# ship action, after having run both promote and push (RC behavior)
+ssh buildbot-master83.bb.releng.scl3.mozilla.com
+sudo su - cltbld
+cd /builds/releaserunner3/
+source bin/activate
+# set the action task id to the taskId of the push relpro action
+PUSH_TASK_ID=Xiz4JZ20SwijU7bXrbVOaw
+ACTION_FLAVOR=ship_firefox
+DECISION_TASK_ID=VXZvAlW5TMy078ekVwpl_A
+PROMOTE_TASK_ID=Iym4bESbSqyrA8M2TsxAiw
+python tools/buildfarm/release/trigger_action.py --action-task-id $PUSH_TASK_ID --previous-graph-ids "$DECISION_TASK_ID,$PROMOTE_TASK_ID" --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
 ```
 
 The action should show up on treeherder; its taskId is the graph's group id as above.
