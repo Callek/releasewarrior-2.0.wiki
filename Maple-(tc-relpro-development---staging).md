@@ -53,6 +53,8 @@ Launch a new promotion graph using [ship-it dev](https://ship-it-dev.allizom.org
 
 The `ACTION_FLAVOR` should be one of [these relpro flavors](https://hg.mozilla.org/build/tools/file/25a9fb689a38/buildfarm/release/trigger_action.py#l15)
 
+For a standard post-promote action (everything but an RC `ship`), run this:
+
 ```bash
 # standard action after a promote. This will be a ship-without-a-push or a push.
 ssh buildbot-master83.bb.releng.scl3.mozilla.com
@@ -64,6 +66,8 @@ PROMOTE_TASK_ID=M1QFL1R7RWCTReFLsRWmGw
 ACTION_FLAVOR=ship_fennec
 python tools/buildfarm/release/trigger_action.py --action-task-id $PROMOTE_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
 ```
+
+During RCs, we run `promote`, then `push`. To run `ship`, do the following:
 
 ```bash
 # ship action, after having run both promote and push (RC behavior)
