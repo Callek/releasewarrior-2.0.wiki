@@ -31,6 +31,12 @@ We're going to try to use beetmover scriptworker + balrog scriptworker instead o
 
 This may be more work, but avoids some hacks and is where we want to end up.
 
+--
+
+## Known Issues
+- Final verify will fail because Balrog points at production bouncer, and the dev bouncer instance always returns 404s.
+-- The former is probably easy to fix (adjust download_domain in https://hg.mozilla.org/projects/maple/file/tip/testing/mozharness/configs/releases/dev_updates_firefox_beta.py), but not worth doing unless dev bouncer actually works.
+
 ---
 # how-to
 ## Trigger relpro: promote
