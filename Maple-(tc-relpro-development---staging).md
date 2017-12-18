@@ -59,7 +59,9 @@ Launch a new promotion graph using [ship-it dev](https://ship-it-dev.allizom.org
 
 The `ACTION_FLAVOR` should be one of [these relpro flavors](https://hg.mozilla.org/build/tools/file/25a9fb689a38/buildfarm/release/trigger_action.py#l15)
 
-For a standard post-promote action (everything but an RC `ship`), run this:
+For a standard post-promote action (
+* generally everything but an RC `ship`,
+* the same revision used to build and promote is acceptable to push and ship with), run this:
 
 ```bash
 # standard action after a promote. This will be a ship-without-a-push or a push.
@@ -73,6 +75,25 @@ ACTION_FLAVOR=ship_fennec
 python tools/buildfarm/release/trigger_action.py --action-task-id $PROMOTE_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
 ```
 
+For a standard post-promote action with some push or ship fixes in a newer revision (
+* generally every relpro flavor but an RC `ship`,
+* the revision wanted to push and ship with has some graph fixes that landed after the build and promote revision), run this:
+
+```bash
+# standard action on a newer revision after a promote.
+# This will be a ship-without-a-push or a push
+ssh buildbot-master83.bb.releng.scl3.mozilla.com
+sudo su - cltbld
+cd /builds/releaserunner3/
+source bin/activate
+# set the action task id to the taskId of the promotion relpro action
+PROMOTE_TASK_ID=M1QFL1R7RWCTReFLsRWmGw
+# use the decision task id *of the revision you want to use to push and ship with*
+DECISION_TASK_ID=Ov8k7qUoQG2PHCK5sRfzHw
+ACTION_FLAVOR=ship_fennec
+python tools/buildfarm/release/trigger_action.py --action-task-id $PROMOTE_TASK_ID --decision-task-id $DECISION_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
+```
+
 During RCs, we run `promote`, then `push`. To run `ship`, do the following:
 
 ```bash
@@ -84,9 +105,10 @@ source bin/activate
 # set the action task id to the taskId of the push relpro action
 PUSH_TASK_ID=Xiz4JZ20SwijU7bXrbVOaw
 ACTION_FLAVOR=ship_firefox
-DECISION_TASK_ID=VXZvAlW5TMy078ekVwpl_A
 PROMOTE_TASK_ID=Iym4bESbSqyrA8M2TsxAiw
-python tools/buildfarm/release/trigger_action.py --action-task-id $PUSH_TASK_ID --previous-graph-ids "$DECISION_TASK_ID,$PROMOTE_TASK_ID" --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
+# use the decision task id *of the revision you want to use to push and ship with*
+DECISION_TASK_ID=VXZvAlW5TMy078ekVwpl_A
+python tools/buildfarm/release/trigger_action.py --action-task-id $PUSH_TASK_ID --decision-task-id $DECISION_TASK_ID --previous-graph-ids $PROMOTE_TASK_ID --release-runner-config /builds/releaserunner3/release-runner.yml --action-flavor $ACTION_FLAVOR
 ```
 
 The action should show up on treeherder; its taskId is the graph's group id as above.
