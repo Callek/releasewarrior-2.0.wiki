@@ -127,3 +127,7 @@ INFO: committing changes with message: fennec 58.0b5 - updated inflight tasks. R
 ```
 
 Remember to run `git push` in the `releasewarrior-data` repository, if needed.
+
+
+***
+Last checked: 2017-12-19 by sfraser
