@@ -1,7 +1,8 @@
 
 Currently, two products may need manually signing:
-    * Firefox Rocket
-    * Firefox Focus for Android. :warning: This product has two APKs: one is Focus, the other for the german-speaking population: Klar.
+
+* Firefox Rocket
+* Firefox Focus for Android. :warning: This product has two APKs: one is Focus, the other for the german-speaking population: Klar.
 
 ## Requirements
 Google Play refuses non-optimized APKs. The signature changes the structure of the APK archive, which breaks the Zip optimization.
