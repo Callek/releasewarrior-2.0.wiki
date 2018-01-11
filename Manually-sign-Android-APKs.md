@@ -36,7 +36,7 @@ You will need to repeat this for each APK, feel free to optimise by downloading 
    * For Rocket: 
      ```sh
      keystore='/builds/signing/rel-key-signing-server/secrets/rocket-jar'
-     `alias='rocket'
+     alias='rocket'
      ```
 1. Look up the right keystore password in the releng private repo
    * Focus/Klar is under the name `signing-server-focus`
