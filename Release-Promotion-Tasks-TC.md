@@ -112,7 +112,7 @@ After the scheduled change has been created by the "updates" task, and prior to 
 * In context of the other rules, eg
     * Firefox release: <https://aus4-admin.mozilla.org/rules?product=Firefox&channel=release>
     * Firefox beta: <https://aus4-admin.mozilla.org/rules?product=Firefox&channel=beta>
-    * DevEdition beta: <https://aus4-admin.mozilla.org/rules?product=Firefox&channel=aurora>
+    * DevEdition: <https://aus4-admin.mozilla.org/rules?product=Firefox&channel=aurora>
 * Or using the Balrog Scheduled Changes UI: <https://aus4-admin.mozilla.org/rules/scheduled_changes>
 
 Update releasewarrior:
