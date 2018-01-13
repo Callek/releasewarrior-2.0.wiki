@@ -36,4 +36,4 @@ graphlog=
 ```
 2. Have your computer wired to a stable Internet connection (several gecko clones and huge pushes are planned).
 3. File a merge day bug, if it's not done already. [Example](https://bugzilla.mozilla.org/show_bug.cgi?id=1123369).
-4. You'll need several GB free, estimate this to be 100-200GB.
+4. You'll need several GB free, estimate this to be about 30GB (or less).
