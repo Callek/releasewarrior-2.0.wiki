@@ -1,39 +1,32 @@
-# Mergeduty
+# Central to Beta Merge Day
 
-## Background
+## Merge central to beta
 
-Most code changes to Firefox and Fennec land in the [mozilla-central](https://hg.mozilla.org/mozilla-central) repository, and 'nightly' releases are built from that repo. 
-DevEdition, Beta and Release Candidate releases are built from the [mozilla-beta](https://hg.mozilla.org/releases/mozilla-beta/) repository, Extended Support Releases from the relevant ESR repo, such as [mozilla-esr52](https://hg.mozilla.org/releases/mozilla-esr52/), and main releases are created from [mozilla-release](https://hg.mozilla.org/releases/mozilla-release/).
-
-How are those repositories kept in sync? That's MergeDuty. You will be merging repositories to create new beta, release candidates, releases and extended support releases.
-
-## Timeline
-
-MergeDuty consists of multiple seperate days of work. Each day you must perform several sequential tasks. The days are spread out over nearly 3 weeks of work.
-
-The process usually operates like this:
-* Few days before the merge, do the Prep work, reviews, etc.
-* mozilla-beta merges to mozilla-release
-* mozilla-esr('s) get version bumped
-* mozilla-central merges to mozilla-beta
-* Devedition build GTB
-* mozilla-central merges to mozilla-beta for the last time
-* Firefox Beta GTB
-
-## Resources for performing the merge
-
-1. (optional) A [[dedicated AWS instance|AWS Merge Instance]].
-
-### For locally doing merges
-
-1. ensure your `~/.hgrc` includes:
-```ini
-[extensions]
-transplant=
-mq=
-rebase=
-graphlog=
+1. [Close mozilla-beta](https://mozilla-releng.net/treestatus/show/mozilla-beta). Check "Remember this change to undo later". Please enter a good message as the reason for the closure, such as "Mergeduty - closing beta for VERSION RC week"
+2. Run the [no-op trial run](Merge-Duty-Prep#mozilla-beta--mozilla-release) one more time, and show the diff to your co-releaseduty.
+3. The diff for `release` should be fairly similar to [this](https://hg.mozilla.org/releases/mozilla-release/rev/70e32e6bf15e), with updated branding as well as the version change.
+4. Push your changes:
+```sh
+python mozharness-central/scripts/merge_day/gecko_migration.py \
+  -c selfserve/production.py -c merge_day/beta_to_release.py \
+  --create-virtualenv --commit-changes
+python mozharness-central/scripts/merge_day/gecko_migration.py \
+  -c selfserve/production.py -c merge_day/beta_to_release.py \
+  --create-virtualenv --push
 ```
-2. Have your computer wired to a stable Internet connection (several gecko clones and huge pushes are planned).
-3. File a merge day bug, if it's not done already. [Example](https://bugzilla.mozilla.org/show_bug.cgi?id=1123369).
-4. You'll need several GB free, estimate this to be about 30GB (or less).
+:warning: If an issue comes up during this phase, you may not be able to ran this command (or the no-op one) correctly. You may need to publicly backout some tags/changesets to get back in a known state.
+
+5. Upon pushing, `beta` should get a `tag` like [this](https://hg.mozilla.org/releases/mozilla-beta/rev/907a3a5c6fed)
+6. Verify changesets are visible on release in the [hg pushlog](https://hg.mozilla.org/releases/mozilla-release/pushloghtml) and [Treeherder]( https://treeherder.mozilla.org/#/jobs?repo=mozilla-release). It may take a couple of minutes to appear.
+7. Verify the tagging has been pushed to beta in the [hg pushlog](https://hg.mozilla.org/releases/mozilla-beta/pushloghtml) and [Treeherder]( https://treeherder.mozilla.org/#/jobs?repo=mozilla-beta). It may take a couple of minutes to appear.
+
+## It's done!
+
+1. Reply to the migration request with the template:
+
+```
+This is now complete:
+* mozilla-central is merged to mozilla-beta, new version is XX.Y
+* mozilla-central remains version XX.Y until <date>
+* mozilla-beta will remain closed.
+```

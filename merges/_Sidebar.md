@@ -3,3 +3,5 @@
   * [[AWS Merge Instance]]
   * [[Prepare|Merge-Duty-Prep]]
   * [[m-b => m-r|Merge-Duty-beta-to-release]]
+  * [[m-c => m-b|Merge-Duty-central-to-beta]]
+  * [[version bump central|Merge-Duty-central-version-bump]]
