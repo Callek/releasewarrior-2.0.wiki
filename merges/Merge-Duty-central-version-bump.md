@@ -1,5 +1,5 @@
 
-:warning these notes are based on the last merge day of 2017 and are not yet updated for January 2018
+:warning: :warning: these notes are based on the last merge day of 2017 and are not yet updated for January 2018
 
 ### Merge central to beta
 
